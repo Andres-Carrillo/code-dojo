@@ -1,0 +1,48 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Question{
+  id            Int @id @default(autoincrement())
+  slug          String  @unique     //"used for search and for matching known solutions to problems to check generated test cases"
+  title         String
+  statement     String
+  times_solved  Int     @default(0)
+  level         String
+  meta_data     Json
+  last_solved   DateTime?
+  next_due      DateTime
+  lists         String[] // what set of lists does it come from "blind 75"
+  pattern       String?  // neetcode cat
+  tags          String[] // leetcode tags
+  testCases   Test[]
+}
+
+model Test{
+  id  Int @id @default(autoincrement())
+  q_id        Int
+  question    Question @relation(fields: [q_id],references: [id],onDelete: Cascade)
+  input       Json
+  expected    Json
+  explanation String?
+  source      String    //official problem set or LLM
+  created     DateTime  @default(now())
+}
+
+model KnownCase {
+  id        Int    @id @default(autoincrement())
+  slug      String          // "two-sum": matches Question.slug
+  input     Json
+  expected  Json
+  @@index([slug])           // fast lookups by slug
+}

@@ -1,0 +1,45 @@
+:root{
+    --bg:           #ffffff;
+    --medium-accent:#ffb01a;
+    --easy-accent:  #66c56c;
+    --hard-accent:  #f34c45;
+    --borders:      #c5d8e4;
+    --txt-headline: #5f6d7a;
+    --txt-nrm:      #0c2d5b;
+    --txt-bold:     #0f305d;
+}
+
+.dashboard{
+    background-color: var(--bg);
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    text-align: center;
+    gap: 0.24rem;
+}
+
+.q-Hard{
+    border: solid 0.25rem var(--hard-accent);
+    border-radius: 0.5rem;
+    box-shadow: inset 1rem 0 0 0 var(--hard-accent)
+}
+
+.q-Medium{
+    border: solid 0.25rem var(--medium-accent);
+    border-radius: 0.5rem;
+    box-shadow: inset 1rem 0 0 0 var(--medium-accent)
+}
+
+.q-Easy{
+    border: solid 0.25rem var(--easy-accent);
+    border-radius: 0.5rem;
+    box-shadow: inset 1rem 0 0 0 var(--easy-accent)
+}
+
+
+.badge-Hard{
+    color: var(--hard-accent);
+}
+
+.editor{
+    height: 400px;
+}

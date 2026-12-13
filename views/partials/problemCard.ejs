@@ -1,0 +1,9 @@
+<a href="/problem/<%= question.titleSlug %>">
+<article class="q-<%= question.difficulty %>">
+        <h2 class="q-title>"><%= question.title %></h2>
+        <span class="badge badge<%= question.difficulty %>"><%= question.difficulty  %></span>
+        <% question.topicTags.forEach(tag => { %>
+            <p class="tag-<%= tag.name %>"><%= tag.name %></p>
+        <% }) %>
+    </article>
+</a>

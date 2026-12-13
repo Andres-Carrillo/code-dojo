@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title><% question.slug %></title>
+        <link rel="stylesheet" href="/style.css">
+    </head>
+    <body>
+        <div class="q-page">
+            <div class="q-statement">
+                <%- question.statement %>
+            </div>
+            <div class="editor">
+
+            </div>
+        </div>
+        
+    </body>
+    <script src="/monaco/vs/loader.js"></script>
+    <script src="/editor.js"></script>
+</html>
