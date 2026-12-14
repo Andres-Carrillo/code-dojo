@@ -1,9 +1,9 @@
-<a href="/problem/<%= question.titleSlug %>">
-<article class="q-<%= question.difficulty %>">
+<a class="problem-link" href="/problem/<%= question.slug %>">
+<article class="q-<%= question.level %>">
         <h2 class="q-title>"><%= question.title %></h2>
-        <span class="badge badge<%= question.difficulty %>"><%= question.difficulty  %></span>
-        <% question.topicTags.forEach(tag => { %>
-            <p class="tag-<%= tag.name %>"><%= tag.name %></p>
+        <span class="badge badge-<%= question.level %>"><%= question.level  %></span>
+        <% question.tags.forEach(tag => { %>
+            <p class="tag"><%= tag %></p>
         <% }) %>
     </article>
 </a>

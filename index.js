@@ -2,7 +2,7 @@ const express = require("express")
 const app = express();
 const { ChatOllama } = require("@langchain/ollama")
 const { z } = require("zod");
-const {createQuestion,slugFindQuestion} = require("./db/quieries")
+const {createQuestion, slugFindQuestion, findDue} = require("./db/quieries")
 
 const TestCases = z.object({
     cases: z.array(z.object({
@@ -38,11 +38,11 @@ app.use(express.static("public"))
 app.use("/monaco", express.static("node_modules/monaco-editor/min"))
 
 app.get("/",async (req,res) =>{
-    DATA = await problem_set();
-    const free = DATA.problemsetQuestionList.filter(p => !p.isPaidOnly)
+    DATA = await findDue();
+    // const free = DATA.problemsetQuestionList.filter(p => !p.isPaidOnly)
     
-    for (const problem of free){
-        const slug = problem.titleSlug
+    for (const problem of DATA){
+        const slug = problem.slug
         const exists = await slugFindQuestion(slug)
         
         if (!exists){
@@ -55,7 +55,7 @@ app.get("/",async (req,res) =>{
 
     }
 
-    res.render("dashboard", { problem_set: free })
+    res.render("dashboard", { problem_set: DATA })
 })
 
 app.get("/problem/:slug",async (req,res) =>{

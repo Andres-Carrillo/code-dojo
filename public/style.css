@@ -1,12 +1,19 @@
 :root{
     --bg:           #ffffff;
+    --foregrnd:      #f5f3ef;
     --medium-accent:#ffb01a;
-    --easy-accent:  #66c56c;
-    --hard-accent:  #f34c45;
+    --easy-accent:  #2e7d32;
+    --hard-accent:  #c62828;
     --borders:      #c5d8e4;
     --txt-headline: #5f6d7a;
     --txt-nrm:      #0c2d5b;
     --txt-bold:     #0f305d;
+}
+
+.header{
+    display: grid;
+    grid-template-columns: 4fr 3fr;
+    gap: 0.5rem;
 }
 
 .dashboard{
@@ -18,28 +25,119 @@
 }
 
 .q-Hard{
+    background-color: var(--foregrnd);
     border: solid 0.25rem var(--hard-accent);
     border-radius: 0.5rem;
-    box-shadow: inset 1rem 0 0 0 var(--hard-accent)
+    box-shadow: 
+        inset 1rem 0 0 0 var(--hard-accent),
+        0 0.0625rem 0.124rem rgba(12, 45, 91, 0.897),
+        0 0.375rem 1rem rgba(12, 45, 91, 0.308);
+    min-height: 30vh;
+    max-height: 30vh;
 }
 
 .q-Medium{
+    background-color: var(--foregrnd);
     border: solid 0.25rem var(--medium-accent);
     border-radius: 0.5rem;
-    box-shadow: inset 1rem 0 0 0 var(--medium-accent)
+    box-shadow: 
+        inset 1rem 0 0 0 var(--medium-accent),
+        0 0.0625rem 0.124rem rgba(12, 45, 91, 0.897),
+        0 0.375rem 1rem rgba(12, 45, 91, 0.308);
+    min-height: 30vh;
+    max-height: 30vh;
 }
 
 .q-Easy{
+    background-color: var(--foregrnd);
     border: solid 0.25rem var(--easy-accent);
     border-radius: 0.5rem;
-    box-shadow: inset 1rem 0 0 0 var(--easy-accent)
+    box-shadow: 
+        inset 1rem 0 0 0 var(--easy-accent),
+        0 0.0625rem 0.124rem rgba(12, 45, 91, 0.897),
+        0 0.375rem 1rem rgba(12, 45, 91, 0.308);
+    
+    min-height: 30vh;
+    max-height: 30vh;
 }
 
-
 .badge-Hard{
+    display: inline-block;
+    width: 5rem;
     color: var(--hard-accent);
+    border-radius: 0.5rem;
+    border: 0.12rem solid var(--hard-accent);
+}
+
+.badge-Medium{
+    display: inline-block;
+    width: 5rem;
+    color: var(--medium-accent);
+    border-radius: 0.5rem;
+    border: 0.12rem solid var(--medium-accent);
+}
+
+.badge-Easy{
+    display: inline-block;
+    width: 5rem;
+    color: var(--easy-accent);
+    border-radius: 0.5rem;
+    border: 0.12rem solid var(--easy-accent);
+}
+
+.q-page{
+    display: grid;
+    grid-template-columns: 4fr 3fr;
+    gap: 0.5rem;
+}
+
+.q-statement{
+    /* height: vh; */
+    border: 0.2rem solid var(--borders);
+    background-color: var(--foregrnd);
+    border-radius: 0.5rem;
+    padding-left: 1.5rem;
+    box-shadow:
+        0 0.0625rem 0.124rem rgba(12, 45, 91, 0.897),
+        0 0.375rem 1rem rgba(12, 45, 91, 0.308);
+    overflow-y: auto;
 }
 
 .editor{
-    height: 400px;
+    height: 50vh;
+    border: 0.2rem solid var(--borders);
+    background-color: var(--foregrnd);
+    border-radius: 0.5rem;
+    box-shadow:
+        0 0.0625rem 0.124rem rgba(12, 45, 91, 0.897),
+        0 0.375rem 1rem rgba(12, 45, 91, 0.308);
+
+}
+
+.results{
+    height: 55vh;
+    border: 0.2rem solid var(--borders);
+    background-color: var(--foregrnd);
+    border-radius: 0.5rem;
+    box-shadow:
+        0 0.0625rem 0.124rem rgba(12, 45, 91, 0.897),
+        0 0.375rem 1rem rgba(12, 45, 91, 0.308);
+}
+
+.submit-code{
+    grid-column: 2;
+    justify-self: start;
+    width: 8rem;
+    box-shadow:
+        0 0.0625rem 0.124rem rgba(12, 45, 91, 0.897),
+        0 0.375rem 1rem rgba(12, 45, 91, 0.308);
+}
+
+.problem-link{
+    text-decoration: none;
+    color: inherit;
+}
+
+.tag{
+    color: var(--txt-headline);
 }

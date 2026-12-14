@@ -8,9 +8,6 @@ async function slugFindQuestion(titleSlug) {
     return question
 }
 
-async function slugFindTests(slug) {
-    
-}
 
 async function createQuestion(problem){
     // const slug = question.titleSlug
@@ -35,6 +32,14 @@ async function createQuestion(problem){
 
 }
 
+async function findDue(count = 4){
+    return prisma.question.findMany({
+        where: {next_due: {lte: new Date() }},
+        orderBy: {next_due: "asc"},
+        take: count,
+    })
+}
+
 async function createUnitTest(question){
 
 }
@@ -43,4 +48,9 @@ async function createTests(question){
 
 }
 
-module.exports = { createQuestion,slugFindQuestion }
+async function slugFindTests(slug) {
+    
+}
+
+
+module.exports = { createQuestion,slugFindQuestion,findDue }
